@@ -3,7 +3,7 @@ import numpy as np
 from .client import Client # Si un archivo importa de otro, no se debe hacer también lo inverso, porque daría fallos
 from .sale import Sale
 from .client_collection import ClientCollection
-from .sales_collection import salestCollection
+from .sales_collection import SalesCollection
 from datetime import datetime
 import json
 import os
@@ -260,4 +260,5 @@ diccionario_ventas_clientes['monthly_sales'] = ventas_mes
 print(diccionario_ventas_clientes)
 print("--------")
 
-print(f"INFORME JSON:\n{json.dumps(diccionario_ventas_clientes, indent=4)}")
+generate_report = json.dumps(diccionario_ventas_clientes, indent=4)
+print(f"INFORME JSON:\n{generate_report}")

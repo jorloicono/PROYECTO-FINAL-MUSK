@@ -1,6 +1,6 @@
 import pandas as pd
 
-class salestCollection:
+class SalesCollection:
 
     def __init__(self, ventas=list):
         self.ventas = ventas

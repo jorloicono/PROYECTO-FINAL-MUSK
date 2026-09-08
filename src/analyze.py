@@ -1,9 +1,9 @@
 import pandas as pd
 import numpy as np
-from client import Client # Si un archivo importa de otro, no se debe hacer también lo inverso, porque daría fallos
-from sale import Sale
-from client_collection import ClientCollection
-from sales_collection import salestCollection
+from .client import Client # Si un archivo importa de otro, no se debe hacer también lo inverso, porque daría fallos
+from .sale import Sale
+from .client_collection import ClientCollection
+from .sales_collection import salestCollection
 from datetime import datetime
 import json
 import os

@@ -113,7 +113,7 @@ lista_ventas = [] # Tomando como referencia la clase Sale, vamos a crear una lis
 for _, row in df_sales.iterrows(): # Esto recorre el Dataframe como si fuese una lista
     lista_ventas.append(Sale(row['sale_id'], row['client_id'], row['product'], row['category'], row['amount'], row['date']))
 '''
-base_datos_ventas = salestCollection(lista_ventas)
+base_datos_ventas = SalesCollection(lista_ventas)
 
 # print(base_datos_ventas.sales_by_client(1))
 print(f"Total de ingresos por cliente: \n{base_datos_ventas.total_amount_by_client(1)}")

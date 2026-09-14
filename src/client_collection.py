@@ -1,26 +1,36 @@
 import pandas as pd
 
-class ClientCollection: # Es importante darle a guardar al archivo de cada clase tras hacer cambios (si no, puede no ejecutar lo que hemos añadido)
+class ClientCollection:
 
     def __init__(self, lista:list):
         self.lista = lista
 
-    def get_client_by_id(self, id): # Devolverá un cliente concreto. Podemos probar a hacerlo para que sólo devuelva el nombre del cliente
-        df = pd.DataFrame(self.lista)
-        df_index = df.set_index('client_id')
-        lista_ids = df.iloc[:, 0].tolist()
+    def get_client_by_id(self, id):
+        print(self.lista)
+        lista_ids = []
+        for n in self.lista:
+            lista_ids.append(n.client_id)
         if id not in lista_ids:
             return "El ID indicado no corresponde a ningún cliente"
         else:
-            return df_index.loc[id]
+            for n in self.lista:
+                if n.client_id == id:
+                    return n
+                else:
+                    pass
 
 
-    def clients_by_country(self, country): # Devolverá lista de clientes de un país. Podemos probar a hacerlo para que devuelva una lista
-        df = pd.DataFrame(self.lista)
-        df_index = df.set_index('client_id')
-        lista_paises = df.iloc[:, 2].tolist()
+    def clients_by_country(self, country):
+        lista_paises = []
+        for n in self.lista:
+            lista_paises.append(n.country)
         if country not in lista_paises:
             return f"No hay ningún cliente registrado en {country}"
         else:
-            consulta_pais = df_index[df_index['country'] == country]
-            return consulta_pais
+            lista_clientes_pais = []
+            for n in self.lista:
+                if n.country == country:
+                    lista_clientes_pais.append(n.name)
+                else:
+                    pass
+            return lista_clientes_pais

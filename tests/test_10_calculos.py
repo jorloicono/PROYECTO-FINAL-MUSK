@@ -37,7 +37,7 @@ def test_10_calculos_completos():
     # 5) PROMEDIO DE GASTO POR CLIENTE
     # ------------------------------
     # Promedios esperados
-    expected_avg_1 = round((699.99 + 199.99 + 399.99) / 3, 2)
+    expected_avg_1 = round((699.99 + 199.99 + 399.99) / 3, 2) # Lo que hace el 2 de después de la coma es redondear a 2 decimales
     expected_avg_2 = round((1299.50 + 89.99) / 2, 2)
     expected_avg_3 = round((49.99 + 299.99) / 2, 2)
 
@@ -65,7 +65,7 @@ def test_10_calculos_completos():
     }
 
     for cat, total in expected_categories.items():
-        assert abs(report["sales_by_category"][cat] - total) < 0.01
+        assert abs(report["sales_by_category"][cat] - total) < 0.01 # Si report["sales_by_category"][cat] tuviese valor negativo, al utilizar abs, se pasaría a positivo
 
     # ------------------------------
     # 8) CLIENTE CON MÁS VENTAS EN UNA CATEGORÍA
